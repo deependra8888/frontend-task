@@ -1,0 +1,325 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand Colors */
+  --color-brand-lime: #B8D935;
+  --color-brand-lime-dark: #9eb539;
+  --color-brand-lime-light: #d0f05c;
+  --color-brand-green: #bada47;
+
+  /* Neutral */
+  --color-ink: #1a1a1a;
+  --color-ink-light: #292929;
+  --color-ink-muted: #555;
+  --color-ink-subtle: #888;
+
+  /* Surfaces */
+  --color-surface: #ffffff;
+  --color-surface-warm: #FAFAFA;
+  --color-surface-menu: #E8F5C8;
+
+  /* Theme: Orange */
+  --color-orange-bg: #8B3A1A;
+  --color-orange-bg-hover: #6B2A10;
+  --color-orange-text: #F4DCC9;
+  --color-orange-text-hover: #E8CDB5;
+  --color-orange-subtle: #C9A88A;
+  --color-orange-subtle-hover: #B89878;
+  --color-orange-button: #F4DCC9;
+  --color-orange-button-hover: #D4B89A;
+
+  /* Theme: Pink */
+  --color-pink-bg: #E85BA8;
+  --color-pink-bg-hover: #C23D88;
+  --color-pink-text: #1B081A;
+  --color-pink-text-hover: #2D1028;
+  --color-pink-subtle: #3D1538;
+  --color-pink-subtle-hover: #4D1A48;
+  --color-pink-button: #1B081A;
+  --color-pink-button-hover: #2D1028;
+
+  /* Carousel */
+  --color-carousel-bg: #1a1a1a;
+  --color-carousel-surface: #ffffff;
+  --color-carousel-accent: #84cc16;
+  --color-carousel-highlight: #b4d646;
+  --color-carousel-warn: #fbbf24;
+
+  /* Typography */
+  --font-display: 'Arial Black', Arial, sans-serif;
+  --font-serif: Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+
+  /* Spacing */
+  --spacing-18: 4.5rem;
+  --spacing-22: 5.5rem;
+}
+
+/* ─── Base ─── */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Marquee Animation ─── */
+@keyframes marquee-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-33.333%); }
+}
+
+.animate-marquee {
+  animation: marquee-scroll 20s linear infinite;
+  will-change: transform;
+}
+
+/* ─── Sticker Scene ─── */
+.scene {
+  background: radial-gradient(ellipse at 50% 45%, var(--color-brand-lime-light) 0%, var(--color-brand-green) 50%, var(--color-brand-lime-dark) 100%);
+}
+
+.sticker {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+  will-change: transform;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sticker img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* ─── Hero Text ─── */
+.hero-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  z-index: 20;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.subtitle-wrapper {
+  display: inline-block;
+  position: relative;
+  margin: 2px 0 10px;
+}
+
+.subtitle-wrapper svg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 108%;
+  height: 150%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a1a1a1;
+}
+
+/* ─── Responsive: Hero Section ─── */
+@media (max-width: 768px) {
+  .hero-text {
+    white-space: normal;
+    padding: 0 20px;
+    max-width: 90vw;
+  }
+
+  .sticker {
+    transform: scale(0.6);
+  }
+}
+
+@media (max-width: 480px) {
+  .sticker {
+    transform: scale(0.45);
+  }
+
+  .hero-text h1 {
+    font-size: clamp(28px, 8vw, 36px) !important;
+  }
+
+  .hero-text .subtitle-wrapper span {
+    font-size: clamp(24px, 7vw, 32px) !important;
+  }
+}
+
+/* ─── Responsive: Vibe Cards ─── */
+@media (max-width: 1024px) {
+  .vibe-card-image {
+    max-width: 100%;
+    min-width: unset;
+  }
+}
+
+@media (max-width: 640px) {
+  .vibe-card-title {
+    font-size: 36px !important;
+  }
+
+  .vibe-card-tags {
+    gap: 6px;
+  }
+
+  .vibe-card-tags span {
+    font-size: 11px;
+    padding: 4px 10px;
+  }
+}
+
+/* ─── Responsive: Product Carousel ─── */
+@media (max-width: 768px) {
+  .product-card {
+    min-width: 260px;
+    width: 85vw;
+  }
+}
+
+@media (max-width: 480px) {
+  .product-card {
+    min-width: 240px;
+    width: 90vw;
+    height: auto;
+    min-height: 380px;
+  }
+}
+
+/* ─── Responsive: Instagram Grid ─── */
+@media (max-width: 768px) {
+  .ig-grid {
+    gap: 8px;
+  }
+
+  .ig-grid > div {
+    width: calc(50% - 4px);
+    height: 200px;
+  }
+}
+
+@media (max-width: 480px) {
+  .ig-grid > div {
+    width: calc(50% - 4px);
+    height: 160px;
+  }
+}
+
+/* ─── Responsive: Newsletter ─── */
+@media (max-width: 768px) {
+  .newsletter-form {
+    flex-direction: column;
+    border-radius: 20px;
+    gap: 8px;
+    padding: 12px;
+  }
+
+  .newsletter-form input {
+    width: 100%;
+    text-align: center;
+  }
+
+  .newsletter-form button {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* ─── Responsive: Footer Columns ─── */
+@media (max-width: 768px) {
+  .footer-nav {
+    gap: 32px;
+    justify-content: flex-start;
+  }
+
+  .footer-col {
+    min-width: 120px;
+  }
+}
+
+@media (max-width: 480px) {
+  .footer-nav {
+    gap: 24px;
+    flex-direction: column;
+  }
+
+  .footer-col {
+    min-width: unset;
+    width: 100%;
+  }
+}
+
+/* ─── Responsive: Stats Bar ─── */
+@media (max-width: 640px) {
+  .stats-grid > div {
+    padding: 24px 16px;
+  }
+
+  .stats-grid h3 {
+    font-size: clamp(28px, 8vw, 36px) !important;
+  }
+}
+
+/* ─── Responsive: Header ─── */
+@media (max-width: 640px) {
+  .header-logo svg {
+    width: 120px;
+    height: 36px;
+  }
+
+  .menu-popover {
+    width: calc(100vw - 32px);
+    right: -8px;
+  }
+}
+
+/* ─── Reduced Motion ─── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .animate-marquee {
+    animation: none;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
